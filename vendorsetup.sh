@@ -94,6 +94,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	# Virtual A/B (dynamic partitions + vendor_boot recovery)
 	export FOX_TARGET_DEVICES="Galaga"
 	export FOX_VIRTUAL_AB_DEVICE=1
+	export OF_FORCE_PREBUILT_KERNEL=1
 
 	# Build VARs
 	if [ -n "$FOX_BUILD_LOG_FILE" -a -f "$FOX_BUILD_LOG_FILE" ]; then
