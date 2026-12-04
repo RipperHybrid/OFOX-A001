@@ -39,6 +39,11 @@ jobs:
       - name: Disk space after cleanup
         run: df -h
 
+      - name: Add swap
+        uses: pierotofy/set-swap-space@fc79b3f67fa8a838184ce84a674ca12238d2c761
+        with:
+          swap-size-gb: 12
+
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -124,10 +129,11 @@ jobs:
       - name: Build OrangeFox
         working-directory: ofox
         run: |
+          free -h
           source build/envsetup.sh
           set -eo pipefail
           lunch "${LUNCH}"
-          mka adbd vendorbootimage -j"$(nproc --all)" 2>&1 | tee build.log
+          mka adbd vendorbootimage -j4 2>&1 | tee build.log
           bash device/nothing/${DEVICE}/repack-stock-vendor-boot.sh 2>&1 | tee -a build.log
 
       - name: Collect image and log
