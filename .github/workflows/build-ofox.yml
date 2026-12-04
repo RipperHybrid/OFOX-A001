@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: ofox-galaga-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -88,6 +88,10 @@ jobs:
               exit 0
             fi
             echo "Shallow sync failed; retrying without --depth" >&2
+            if "$HOME/bin/repo.real" "$@" --jobs-network 8 --jobs-checkout 8; then
+              exit 0
+            fi
+            echo "Parallel sync options failed; retrying with original args" >&2
           fi
           exec "$HOME/bin/repo.real" "$@"
           WRAPPER
