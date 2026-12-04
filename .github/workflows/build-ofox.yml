@@ -126,6 +126,22 @@ jobs:
             ./ "$DEST"/
           ls -la "$DEST" | head -30
 
+      - name: Debug synced tree
+        run: |
+          set -x
+          cd "$GITHUB_WORKSPACE/ofox"
+          echo "=== recovery crypto/openaes paths ==="
+          ls -la bootable/recovery | sed -n '1,120p'
+          find bootable/recovery -maxdepth 3 -type d | sort | sed -n '1,120p'
+          find bootable/recovery -maxdepth 4 -name '*openaes*' -o -name '*open*aes*' || true
+          echo "=== recovery Android.mk openaes refs ==="
+          grep -n "openaes\|TW_EXCLUDE_ENCRYPTED_BACKUPS" bootable/recovery/Android.mk | sed -n '1,120p' || true
+          echo "=== device tree key flags ==="
+          grep -n "TW_EXCLUDE_ENCRYPTED_BACKUPS\|TW_INCLUDE_CRYPTO\|TARGET_PREBUILT_KERNEL\|BOARD_PREBUILT_DTBIMAGE_DIR\|PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS" device/nothing/Galaga/BoardConfig.mk device/nothing/Galaga/device.mk device/nothing/Galaga/vendorsetup.sh || true
+          echo "=== prebuilt files ==="
+          ls -la device/nothing/Galaga/prebuilt || true
+          ls -la device/nothing/Galaga/prebuilt/dtb || true
+
       - name: Build OrangeFox
         working-directory: ofox
         run: |
