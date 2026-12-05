@@ -20,6 +20,11 @@ on:
         required: false
         default: true
         type: boolean
+      cache_keep:
+        description: "ccache entries to keep (older entries are pruned)"
+        required: false
+        default: "2"
+        type: string
 
 permissions:
   contents: read
@@ -222,6 +227,29 @@ jobs:
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-${{ github.sha }}
+
+      - name: Prune old ccache entries
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CACHE_PREFIX: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-
+          CACHE_KEEP: ${{ inputs.cache_keep }}
+        run: |
+          keep="${CACHE_KEEP:-2}"
+          case "$keep" in
+            ''|*[!0-9]*) keep=2 ;;
+          esac
+          echo "Keeping the newest $keep cache entries under $CACHE_PREFIX"
+          gh cache list --repo "$GITHUB_REPOSITORY" --key "$CACHE_PREFIX" \
+            --ref "$GITHUB_REF" --limit 100 \
+            --sort created_at --order desc --json id,key,createdAt \
+            --jq '.[] | [.id, .key, .createdAt] | @tsv' \
+            | tail -n +$((keep + 1)) \
+            | while IFS=$'\t' read -r id key created; do
+                echo "Deleting old cache: $key ($created)"
+                gh cache delete "$id" --repo "$GITHUB_REPOSITORY" || true
+              done
 
       - name: Dispatch Cleanup
         if: always()
