@@ -27,7 +27,10 @@ jobs:
       DEVICE: Galaga
       LUNCH: fox_Galaga-ap2a-eng
       USE_CCACHE: "1"
-      CCACHE_DIR: /home/runner/.ccache
+      # The Soong build sandbox (nsjail) mounts everything read-only except
+      # /tmp, the out dir and the dist dir. A ccache dir elsewhere (e.g. under
+      # $HOME or the workspace) fails with "Read-only file system".
+      CCACHE_DIR: /tmp/ccache
       CCACHE_EXEC: /usr/bin/ccache
       CCACHE_MAXSIZE: 2G
       CCACHE_COMPRESS: "1"
