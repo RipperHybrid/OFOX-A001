@@ -77,9 +77,9 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-${{ github.sha }}
+          key: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}
           restore-keys: |
-            ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-
+            ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}
 
       - name: Configure ccache
         env:
@@ -223,11 +223,10 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          CACHE_KEY: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-${{ github.sha }}
         run: |
-          # The runner's gh may predate `gh cache`, so use the REST API.
-          gh api "repos/${GITHUB_REPOSITORY}/actions/caches?key=${CACHE_KEY}&per_page=100" \
-            | jq -r --arg key "${CACHE_KEY}" '.actions_caches[] | select(.key == $key) | .id' \
+          cache_key="ccache-${RUNNER_OS}-${FOX_BRANCH}"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/caches?key=${cache_key}&per_page=100" \
+            | jq -r --arg key "${cache_key}" '.actions_caches[] | select(.key == $key) | .id' \
             | while read -r id; do
                 [ -n "$id" ] || continue
                 echo "Deleting cache id $id"
@@ -239,14 +238,14 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-${{ github.sha }}
+          key: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}
 
       - name: Prune old ccache entries
         if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          CACHE_PREFIX: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-
+          CACHE_PREFIX: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}
           CACHE_KEEP: ${{ inputs.cache_keep }}
         run: |
           keep="${CACHE_KEEP:-2}"
@@ -254,7 +253,6 @@ jobs:
             ''|*[!0-9]*) keep=2 ;;
           esac
           echo "Keeping the newest $keep cache entries under $CACHE_PREFIX"
-          # The runner's gh may predate `gh cache`, so page through the REST API.
           gh api "repos/${GITHUB_REPOSITORY}/actions/caches?key=${CACHE_PREFIX}&ref=${GITHUB_REF}&per_page=100" \
             | jq -r '.actions_caches[] | [.id, .key, .created_at] | @tsv' \
             | sort -k3,3r \
