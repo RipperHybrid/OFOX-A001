@@ -10,6 +10,11 @@ on:
         type: choice
         options:
           - "14.1"
+      cleanup_keep:
+        description: "Workflow runs to keep"
+        required: false
+        default: "2"
+        type: string
 
 permissions:
   contents: read
@@ -188,3 +193,21 @@ jobs:
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-${{ github.sha }}
+
+      - name: Dispatch Cleanup
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GHTOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          REF: ${{ github.ref_name }}
+          KEEP: ${{ inputs.cleanup_keep }}
+        run: |
+          gh workflow run cleanup.yml --repo RipperHybrid/CI \
+            -f "cleanup=actions" \
+            -f "clean_failed=true" \
+            -f "repo=$REPO" \
+            -f "run_id=$RUN_ID" \
+            -f "branch=$REF" \
+            -f "keep=$KEEP" \
+          || echo "::warning::cleanup dispatch failed (build unaffected)"
