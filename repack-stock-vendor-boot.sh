@@ -39,11 +39,24 @@ sysutils=$product/system/lib64/libsysutils.so
 test -f "$sysutils"
 mkdir -p "$work/twrp-extra/system/lib64"
 cp "$sysutils" "$work/twrp-extra/system/lib64/libsysutils.so"
+# The recovery libc++ is Android 14 and lacks __libcpp_verbose_abort, which the
+# API 36 HIDL memory libs need. The v36 prebuilt has that symbol; install it as
+# libc++.so because its own SONAME is libc++_v36.so.
+libcxx_v36=$top/vendor/recovery/prebuilt/arm64/libc++_v36.so
+test -f "$libcxx_v36"
+cp "$libcxx_v36" "$work/twrp-extra/system/lib64/libc++.so"
+# The real /vendor partition shadows recovery/root/vendor, so place the HIDL
+# memory libs in system/lib64 where the linker can still resolve them.
+hidl_src=$device/recovery/root/vendor/lib64
+for lib in libhidlmemory.so 'android.hidl.memory@1.0.so' 'android.hidl.memory.token@1.0.so'; do
+    test -f "$hidl_src/$lib"
+    cp "$hidl_src/$lib" "$work/twrp-extra/system/lib64/$lib"
+done
 ( cd "$work/twrp-extra" && find system -print | cpio -o -H newc --owner=0:0 ) \
     > "$work/twrp-extra.cpio" 2>/dev/null
 cat "$work/twrp.cpio" "$work/twrp-extra.cpio" > "$work/twrp-merged.cpio"
 mv "$work/twrp-merged.cpio" "$work/twrp.cpio"
-echo "injected libsysutils.so into the recovery fragment"
+echo "injected libsysutils.so, API 36 libc++.so and HIDL memory libs into the recovery fragment"
 # The kernel's initramfs unpacker only understands legacy-frame lz4.
 lz4 -l -12 --favor-decSpeed -f "$work/twrp.cpio" "$work/twrp.lz4" >/dev/null
 
