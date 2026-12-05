@@ -89,7 +89,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
 	# Version / maintainer (FOX_VERSION is obsolete since R11.3 and aborts the build)
 	export FOX_MAINTAINER_PATCH_VERSION="1"
-	export OF_MAINTAINER="galaga-ofox"
+	export OF_MAINTAINER="AshBorn"
 
 	# Virtual A/B (dynamic partitions + vendor_boot recovery)
 	export FOX_TARGET_DEVICES="Galaga"

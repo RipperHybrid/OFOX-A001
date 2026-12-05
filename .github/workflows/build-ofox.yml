@@ -27,9 +27,6 @@ jobs:
       DEVICE: Galaga
       LUNCH: fox_Galaga-ap2a-eng
       USE_CCACHE: "1"
-      # The Soong build sandbox (nsjail) mounts everything read-only except
-      # /tmp, the out dir and the dist dir. A ccache dir elsewhere (e.g. under
-      # $HOME or the workspace) fails with "Read-only file system".
       CCACHE_DIR: /tmp/ccache
       CCACHE_EXEC: /usr/bin/ccache
       CCACHE_MAXSIZE: 2G
@@ -97,7 +94,7 @@ jobs:
             help="$("$HOME/bin/repo.real" help sync 2>&1 || true)"
             echo "$help" | grep -q -- '--current-branch' && extra+=(--current-branch)
             echo "$help" | grep -q -- '--no-tags' && extra+=(--no-tags)
-            echo "$help" | grep -q -- '--jobs-network' && extra+=(--jobs-network=8)
+            echo "$help" | grep -q -- '--jobs-network' && extra+=(--jobs-network=12)
             echo "$help" | grep -q -- '--jobs-checkout' && extra+=(--jobs-checkout=8)
             echo "$help" | grep -q -- '--depth' && extra+=(--depth=1)
             if [ "${#extra[@]}" -gt 0 ]; then

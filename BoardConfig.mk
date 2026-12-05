@@ -177,7 +177,7 @@ TW_INCLUDE_PYTHON := true
 
 # Modules
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
-TW_LOAD_VENDOR_MODULES := $(shell echo $(strip $(shell cat $(DEVICE_PATH)/recovery/root/vendor/lib/modules/modules.load.recovery)))
+TW_LOAD_VENDOR_MODULES := $(shell echo \"$(strip $(shell cat $(DEVICE_PATH)/recovery/root/vendor/lib/modules/modules.load.recovery))\")
 
 # Vendor_boot recovery ramdisk
 BOARD_USES_RECOVERY_AS_BOOT := false
