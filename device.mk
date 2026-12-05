@@ -86,7 +86,9 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/app,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/app) \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/bin,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin) \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/etc,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc) \
-    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/lib64,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64)
+    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/lib64,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64) \
+    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/prebuilt/firmware,$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware) \
+    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/prebuilt/firmware,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware)
 
 # fastbootd
 PRODUCT_PACKAGES += \
