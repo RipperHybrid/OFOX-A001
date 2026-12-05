@@ -27,7 +27,7 @@ jobs:
       DEVICE: Galaga
       LUNCH: fox_Galaga-ap2a-eng
       USE_CCACHE: "1"
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_DIR: /home/runner/.ccache
       CCACHE_EXEC: /usr/bin/ccache
       CCACHE_MAXSIZE: 2G
       CCACHE_COMPRESS: "1"
@@ -66,6 +66,7 @@ jobs:
 
       - name: Configure ccache
         run: |
+          mkdir -p "$CCACHE_DIR"
           ccache --max-size="${CCACHE_MAXSIZE}"
           ccache --set-config=compression=true
           ccache --version
