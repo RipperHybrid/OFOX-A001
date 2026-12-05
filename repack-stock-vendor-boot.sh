@@ -34,6 +34,16 @@ else
     test -d "$product/recovery/root"
     "$top/out/host/linux-x86/bin/mkbootfs" "$product/recovery/root" > "$work/twrp.cpio"
 fi
+# recovery and libtar need libsysutils, which the recovery fragment omits.
+sysutils=$product/system/lib64/libsysutils.so
+test -f "$sysutils"
+mkdir -p "$work/twrp-extra/system/lib64"
+cp "$sysutils" "$work/twrp-extra/system/lib64/libsysutils.so"
+( cd "$work/twrp-extra" && find system -print | cpio -o -H newc --owner=0:0 ) \
+    > "$work/twrp-extra.cpio" 2>/dev/null
+cat "$work/twrp.cpio" "$work/twrp-extra.cpio" > "$work/twrp-merged.cpio"
+mv "$work/twrp-merged.cpio" "$work/twrp.cpio"
+echo "injected libsysutils.so into the recovery fragment"
 # The kernel's initramfs unpacker only understands legacy-frame lz4.
 lz4 -l -12 --favor-decSpeed -f "$work/twrp.cpio" "$work/twrp.lz4" >/dev/null
 
