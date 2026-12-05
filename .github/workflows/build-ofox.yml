@@ -15,9 +15,15 @@ on:
         required: false
         default: "2"
         type: string
+      use_cache:
+        description: "Reuse ccache (uncheck = clean rebuild that refreshes the cache)"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: ofox-galaga-${{ github.ref }}
@@ -62,6 +68,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Restore ccache
+        if: inputs.use_cache
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.CCACHE_DIR }}
@@ -70,7 +77,12 @@ jobs:
             ccache-${{ runner.os }}-${{ env.FOX_BRANCH }}-
 
       - name: Configure ccache
+        env:
+          USE_CACHE: ${{ inputs.use_cache }}
         run: |
+          if [ "$USE_CACHE" != "true" ]; then
+            rm -rf "$CCACHE_DIR"
+          fi
           mkdir -p "$CCACHE_DIR"
           ccache --max-size="${CCACHE_MAXSIZE}"
           ccache --set-config=compression=true
@@ -189,6 +201,14 @@ jobs:
           name: OrangeFox-Galaga-${{ env.FOX_BRANCH }}
           path: artifacts/*
           if-no-files-found: error
+
+      - name: Drop existing cache entry
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache delete "ccache-${RUNNER_OS}-${FOX_BRANCH}-${GITHUB_SHA}" \
+            --repo "${GITHUB_REPOSITORY}" || true
 
       - name: Save ccache
         if: always()
