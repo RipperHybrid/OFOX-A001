@@ -1,17 +1,26 @@
 #!/system/bin/sh
 # Prepare Trustonic mcRegistry and keybox for mcDriverDaemon in recovery.
-# Read persist through a private read-only mount, copy TEE data to tmpfs,
-# then release persist so TWRP can mount and unmount it normally.
-# Never write persist and never reformat the SFS.
+# Read persist through a private read-only mount.
+# Copy TEE data to tmpfs.
+# Release persist so TWRP can mount and unmount it normally.
+# Never write persist.
+# Never reformat the SFS.
 
 PERSIST_DEV=/dev/block/by-name/persist
 PRIVATE=/tmp/persist-ro
+ROOTFS=/tee
 SRC=/mnt/vendor/persist/mcRegistry
 KEYBOX=/mnt/vendor/persist/keybox
 
 log() { echo "galaga_tee_prep: $*" > /dev/kmsg; }
 
-mkdir -p "$PRIVATE" /tmp/mcRegistry /tmp/keybox /persist
+mkdir -p "$PRIVATE" /tmp/mcRegistry /tmp/keybox "$ROOTFS" /persist
+
+# mcDriverDaemon rejects a tmpfs parent for partition 1.
+# Bind rootfs at the stock persist path so the parent is not tmpfs.
+chown system system "$ROOTFS"
+chmod 0771 "$ROOTFS"
+mount -o bind "$ROOTFS" /mnt/vendor/persist || log "rootfs persist bind failed"
 
 # Mount persist read-only at a private path.
 private_mounted=0
@@ -48,6 +57,12 @@ fi
 chown -R system:system /tmp/mcRegistry /tmp/keybox
 chmod 0771 /tmp/mcRegistry
 chmod 0700 /tmp/keybox
+
+# Partition 0 is the per-user registry under /data.
+# /data is not decrypted when the daemon starts.
+mkdir -p /data/vendor/mcRegistry
+chown system:system /data/vendor/mcRegistry
+chmod 0771 /data/vendor/mcRegistry
 
 mkdir -p "$SRC" "$KEYBOX"
 if [ "$(ls /tmp/mcRegistry | wc -l)" -gt 0 ] && mount -o bind /tmp/mcRegistry "$SRC"; then

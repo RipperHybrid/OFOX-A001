@@ -79,9 +79,10 @@ on property:ro.vendor.trustonic.ready=true
     start vendor.gatekeeper-default
 
 # Driver list and order match this ROM's stock vendor trustonic.rc.
-# mcDriverDaemon logs "Driver ... missing, ignore" for the entries the stock
-# image does not ship, so the list is kept verbatim. The SFS points at
-# /tmp/mcRegistry; persist is never written and --sfs-reformat is never used.
+# mcDriverDaemon logs "Driver ... missing, ignore" for entries this image lacks.
+# The list is kept verbatim.
+# The SFS uses the tmpfs copy under a rootfs parent.
+# The daemon rejects a tmpfs parent for partition 1.
 service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry \
         -r /vendor/app/mcRegistry/06090000000000000000000000000000.drbin \
         -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin \
