@@ -52,7 +52,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:s
 # Stock init starts mobicore, tee-1-1, keymint and gatekeeper.
 # TWRP loads the vendor_boot modules and then sets twrp.modules.loaded.
 # /dev/mobicore does not exist until those modules are loaded.
-# The registry is copied to tmpfs so persist is never modified.
+# The registry and keybox are copied to tmpfs so persist is never modified.
 on property:twrp.modules.loaded=true
     # Stock vendor/etc/ueventd.rc ownership; recovery ueventd lacks it.
     chown system system /dev/mobicore
