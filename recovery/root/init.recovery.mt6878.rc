@@ -61,6 +61,8 @@ on property:twrp.modules.loaded=true
     chmod 0660 /dev/mobicore-user
     chown system system /dev/teeperf
     chmod 0660 /dev/teeperf
+    # Hold the Type-C port in dual role mode so OTG devices get VBUS.
+    start galaga-usb-drp
     # The ramdisk vendor overlay lacks files that the stock partition has.
     mount erofs /dev/block/by-name/vendor /vendor ro
     exec u:r:recovery:s0 root root -- /system/bin/galaga_tee_prep.sh
@@ -145,3 +147,11 @@ service galaga-flashlight /system/bin/sh /system/bin/galaga_flashlight.sh
     group root
     oneshot
     seclabel u:r:recovery:s0
+
+# The tcpc driver drops the port back to sink when a device detaches.
+# This helper rewrites the role so the next OTG device still gets VBUS.
+service galaga-usb-drp /system/bin/sh /system/bin/galaga_usb_drp.sh
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    disabled
