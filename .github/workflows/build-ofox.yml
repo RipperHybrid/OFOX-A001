@@ -142,12 +142,16 @@ jobs:
             --exclude '.ccache' \
             ./ "$DEST"/
 
-      - name: Patch recovery decrypt readiness
+      - name: Apply recovery patches
         run: |
           set -eo pipefail
-          PATCH="$GITHUB_WORKSPACE/ofox/device/nothing/${DEVICE}/recovery/patches/0001-recovery-bounded-decrypt-readiness.patch"
-          git -C ofox/bootable/recovery apply --verbose "$PATCH"
+          PATCHES="$GITHUB_WORKSPACE/ofox/device/nothing/${DEVICE}/recovery/patches"
+          for PATCH in "$PATCHES"/*.patch; do
+            echo "Applying $PATCH"
+            git -C ofox/bootable/recovery apply --verbose "$PATCH"
+          done
           grep -n "Decrypt readiness" ofox/bootable/recovery/partitionmanager.cpp
+          grep -n "Skipping USB restore" ofox/bootable/recovery/twrpinstall/adb_install.cpp
 
       - name: Build OrangeFox
         working-directory: ofox
