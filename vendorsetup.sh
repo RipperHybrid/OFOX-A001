@@ -51,6 +51,7 @@ if [ "$(echo "$1" | tr '[:upper:]' '[:lower:]')" = "$FDEVICE" -o "$FOX_BUILD_DEV
     export FOX_ALLOW_EARLY_SETTINGS_LOAD=1
     export OF_UNMOUNT_SDCARDS_BEFORE_REBOOT=1
     export OF_UNBIND_SDCARD_F2FS=1
+    export OF_USE_DMCTL=1
     export OF_DISPLAY_FORMAT_FILESYSTEMS_DEBUG_INFO=1 # testing only; do not use for release builds
     export OF_LOOP_DEVICE_ERRORS_TO_LOG=1
 
