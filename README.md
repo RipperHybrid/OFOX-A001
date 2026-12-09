@@ -62,10 +62,10 @@ A: Keep the Nothing Flash Tool and a matching stock `.ntpi` firmware package for
 A: Boot to bootloader and run `fastboot oem cdms fix`, then reboot.
 
 **Q: How do I share a recovery log for debugging?**
-A: Pull the log with ADB:
+A: Pull the OrangeFox logs with ADB:
 
 ```bash
-adb pull /tmp/recovery.log
+adb pull /sdcard/Fox/logs/
 ```
 
 ## Credits
