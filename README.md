@@ -18,11 +18,9 @@ Unofficial OrangeFox 14.1 recovery for the Nothing CMF Phone 2 Pro (`Galaga`, mo
 
 ## 📌 Status
 
-Almost everything works (UI/touch, decrypt, backup/restore, ADB/MTP/sideload, microSD/USB OTG). More testing is still needed; use with caution.
+Almost everything works (UI/touch, decrypt, backup/restore, ADB/MTP/sideload, microSD/USB OTG). More testing is still needed. Use with caution.
 
 ## ⚡ Flash
-
-Recovery ships as the `recovery` fragment of `vendor_boot`. The zip and the image use the same basename, and only the extension differs.
 
 ### ADB sideload (zip)
 
