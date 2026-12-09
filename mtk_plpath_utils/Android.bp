@@ -1,3 +1,4 @@
+// Source kept for reference. Recovery uses the stock prebuilt binary packaged via PRODUCT_COPY_FILES.
 cc_binary {
     name: "mtk_plpath_utils",
     srcs:  ["mtk_plpath_utils.cpp"],
