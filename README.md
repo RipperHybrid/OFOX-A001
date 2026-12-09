@@ -68,7 +68,14 @@ A: Pull the OrangeFox logs with ADB:
 adb pull /sdcard/Fox/logs/
 ```
 
+**Q: Where do I report bugs/issues?**
+A: Share the issue with logs/details to [@Ripper_Hybrid](https://t.me/Ripper_Hybrid).
+
 ## Credits
 
 - OrangeFox Recovery Project and TeamWin
 - Nothing for the kernel source and firmware
+
+## 👤 Author
+
+- **AshBorn** - [@Ripper_Hybrid](https://t.me/Ripper_Hybrid)
