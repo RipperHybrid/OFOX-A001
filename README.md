@@ -16,11 +16,11 @@ Unofficial OrangeFox 14.1 recovery for the Nothing CMF Phone 2 Pro (`Galaga`, mo
 | Current | Android 16, NothingOS 4.1, `B4.1-261028-1604` |
 | Vendor | Android 14, SDK 34 |
 
-## Status
+## 📌 Status
 
 Almost everything works (UI/touch, decrypt, backup/restore, ADB/MTP/sideload, microSD/USB OTG). Still needs thorough testing before flashing ROMs.
 
-## Flash
+## ⚡ Flash
 
 Recovery ships as the `recovery` fragment of `vendor_boot`. The zip and the image use the same basename, and only the extension differs.
 
@@ -43,20 +43,25 @@ fastboot flash vendor_boot OrangeFox-R12.0_1-Unofficial-Galaga.img
 fastboot reboot recovery
 ```
 
-## Notes
+## 📝 Notes
 
-- Before flashing a ROM, wipe `super` (or do the required clean flash steps); otherwise sideloading can fail.
+- Before flashing a ROM, wipe `super` (or do the required clean flash flow); otherwise sideloading can fail.
 - Only safe slot images are exposed. Firmware and identity partitions are intentionally not listed.
 - `FRP` appears only in Wipe > Advanced Wipe (no backup, no flash) and maps to `/dev/block/by-name/frp`.
 - Keep `/metadata` on f2fs and never reformat the Trustonic SFS.
 - The AVB footer is a zero-salt test footer; unlocked bootloaders warn and continue.
 - Vibration is a known OrangeFox 14.1 issue.
 
-## FAQ
+## ❓ FAQ
 
-- **Need to back up NT/firmware partitions?** Keep an NTPI/firmware backup at all times (`nvram`, `nvcfg`, `nvdata`, `persist`, `proinfo` etc. as applicable) in case the device has problems.
-- **Sideload/flash failing after ROM changes?** Do a proper `super` wipe/clean flash flow before sideloading.
-- **Stuck on "Press Power Button To Boot"?** Boot to fastboot and run `fastboot oem cdms fix` (or the equivalent CDMS fix command for your bootloader), then reboot.
+**Q: Do I need to wipe `super` before flashing a ROM?**
+A: Yes. Do a proper `super` wipe/clean flash flow before flashing/sideloading a ROM, otherwise sideloading can fail.
+
+**Q: Should I back up NT / critical partitions?**
+A: Yes, always. Keep a backup of Nothing NT/NTPI firmware and critical partitions (`nvram`, `nvcfg`, `nvdata`, `persist`, `proinfo`, etc.) in case of brick or device issues.
+
+**Q: Device shows "Press Power Button To Boot" and won't boot normally?**
+A: Boot to fastboot and run `fastboot oem cdms fix` (or the equivalent CDMS fix command for your bootloader), then reboot.
 
 ## Credits
 
