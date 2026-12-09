@@ -45,11 +45,9 @@ fastboot reboot recovery
 
 ## 📝 Notes
 
-- Before flashing a ROM, wipe `super` (or do the required clean flash flow); otherwise sideloading can fail.
+- Before flashing a ROM, wipe `super` (or do the required clean flash flow) otherwise sideloading can fail.
 - Only safe slot images are exposed. Firmware and identity partitions are intentionally not listed.
-- `FRP` appears only in Wipe > Advanced Wipe (no backup, no flash) and maps to `/dev/block/by-name/frp`.
 - Keep `/metadata` on f2fs and never reformat the Trustonic SFS.
-- The AVB footer is a zero-salt test footer; unlocked bootloaders warn and continue.
 - Vibration is a known OrangeFox 14.1 issue.
 
 ## ❓ FAQ
@@ -57,8 +55,8 @@ fastboot reboot recovery
 **Q: Do I need to wipe `super` before flashing a ROM?**
 A: Yes. Do a proper `super` wipe/clean flash flow before flashing/sideloading a ROM, otherwise sideloading can fail.
 
-**Q: Should I keep a recovery backup?**
-A: Yes. Keep the Nothing Flash Tool and a copy of your device's stock `.ntpi` firmware handy in case you need to recover from a brick or boot issue.
+**Q: What should I keep handy for unbrick/recovery?**
+A: Keep the Nothing Flash Tool and a matching stock `.ntpi` firmware package for your device.
 
 **Q: Device shows "Press Power Button To Boot" and won't boot normally?**
 A: Boot to fastboot and run `fastboot oem cdms fix` (or the equivalent CDMS fix command for your bootloader), then reboot.
