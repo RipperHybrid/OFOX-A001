@@ -16,30 +16,9 @@ Unofficial OrangeFox 14.1 recovery for the Nothing CMF Phone 2 Pro (`Galaga`, mo
 | Current | Android 16, NothingOS 4.1, `B4.1-261028-1604` |
 | Vendor | Android 14, SDK 34 |
 
-### UI
-- [x] Recovery boots
-- [x] Display and touch work
-- [x] Screen off/wake and brightness work
-- [x] Battery level is displayed
-- [x] Time and date are correct
-- [x] Screenshot works
-- [x] CPU temperature is displayed
+## Status
 
-### Storage & data
-- [x] Internal storage mounts
-- [x] `/data` decrypts with the device lock credential
-- [x] `/metadata` mounts correctly (F2FS)
-- [x] Backup and restore work
-- [x] MicroSD and USB OTG storage mount
-- [x] Important partitions are listed in mount/backup
-- [x] F2FS and EXT4 volumes mount correctly
-
-### USB & ADB
-- [x] ADB is functional
-- [x] MTP export works
-- [x] ADB sideload works
-- [x] USB keyboard/mouse works over OTG
-
+Almost everything works (UI/touch, decrypt, backup/restore, ADB/MTP/sideload, microSD/USB OTG). Still needs thorough testing before flashing ROMs.
 
 ## Flash
 
@@ -66,11 +45,18 @@ fastboot reboot recovery
 
 ## Notes
 
+- Before flashing a ROM, wipe `super` (or do the required clean flash steps); otherwise sideloading can fail.
 - Only safe slot images are exposed. Firmware and identity partitions are intentionally not listed.
 - `FRP` appears only in Wipe > Advanced Wipe (no backup, no flash) and maps to `/dev/block/by-name/frp`.
 - Keep `/metadata` on f2fs and never reformat the Trustonic SFS.
 - The AVB footer is a zero-salt test footer; unlocked bootloaders warn and continue.
 - Vibration is a known OrangeFox 14.1 issue.
+
+## FAQ
+
+- **Need to back up NT/firmware partitions?** Keep an NTPI/firmware backup at all times (`nvram`, `nvcfg`, `nvdata`, `persist`, `proinfo` etc. as applicable) in case the device has problems.
+- **Sideload/flash failing after ROM changes?** Do a proper `super` wipe/clean flash flow before sideloading.
+- **Stuck on "Press Power Button To Boot"?** Boot to fastboot and run `fastboot oem cdms fix` (or the equivalent CDMS fix command for your bootloader), then reboot.
 
 ## Credits
 
