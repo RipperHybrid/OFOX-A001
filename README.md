@@ -56,18 +56,18 @@ A: A dirty/incorrect `super` state can cause this. Reboot to bootloader and run 
 **Q: What should I keep handy for unbrick/recovery?**
 A: Keep the Nothing Flash Tool and a matching stock `.ntpi` firmware package for your device.
 
-**Q: Device shows "Press Power Button To Boot" and won't boot normally?**
+**Q: Device shows "Press Power Button To Boot" and won't boot normally?**  
 A: Boot to bootloader and run `fastboot oem cdms fix`, then reboot.
 
-**Q: How do I share a recovery log for debugging?**
+**Q: How do I share a recovery log for debugging?**  
 A: Pull the OrangeFox logs with ADB:
 
 ```bash
 adb pull /sdcard/Fox/logs/
 ```
 
-**Q: Where do I report bugs/issues?**
-A: Share the issue with logs/details to [@Ripper_Hybrid](https://t.me/Ripper_Hybrid).
+**Q: Where do I report bugs/issues?**  
+A: Share the issue with logs/details to [AshBorn](https://t.me/Ripper_Hybrid).
 
 ## Credits
 
@@ -76,4 +76,4 @@ A: Share the issue with logs/details to [@Ripper_Hybrid](https://t.me/Ripper_Hyb
 
 ## 👤 Author
 
-- **AshBorn** - [@Ripper_Hybrid](https://t.me/Ripper_Hybrid)
+- [**AshBorn**](https://t.me/Ripper_Hybrid)
