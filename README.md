@@ -18,7 +18,7 @@ Unofficial OrangeFox 14.1 recovery for the Nothing CMF Phone 2 Pro (`Galaga`, mo
 
 ## 📌 Status
 
-Almost everything works (UI/touch, decrypt, backup/restore, ADB/MTP/sideload, microSD/USB OTG). Still needs thorough testing before flashing ROMs.
+Almost everything works (UI/touch, decrypt, backup/restore, ADB/MTP/sideload, microSD/USB OTG). More testing is still needed; use with caution.
 
 ## ⚡ Flash
 
@@ -45,21 +45,28 @@ fastboot reboot recovery
 
 ## 📝 Notes
 
-- Before flashing a ROM, wipe `super` (or do the required clean flash flow) otherwise sideloading can fail.
+- If a ROM flash/sideload fails, wiping `super` may be needed (you can reboot to bootloader and do it from there, or do it in recovery as part of a clean flash).
 - Only safe slot images are exposed. Firmware and identity partitions are intentionally not listed.
 - Keep `/metadata` on f2fs and never reformat the Trustonic SFS.
 - Vibration is a known OrangeFox 14.1 issue.
 
 ## ❓ FAQ
 
-**Q: Do I need to wipe `super` before flashing a ROM?**
-A: Yes. Do a proper `super` wipe/clean flash flow before flashing/sideloading a ROM, otherwise sideloading can fail.
+**Q: Sideload/ROM flash failed, what should I check?**
+A: A dirty/incorrect `super` state can cause this. Reboot to bootloader or recovery and wipe `super` as part of the proper clean flash flow, then retry.
 
 **Q: What should I keep handy for unbrick/recovery?**
 A: Keep the Nothing Flash Tool and a matching stock `.ntpi` firmware package for your device.
 
 **Q: Device shows "Press Power Button To Boot" and won't boot normally?**
-A: Boot to fastboot and run `fastboot oem cdms fix` (or the equivalent CDMS fix command for your bootloader), then reboot.
+A: Boot to bootloader and run `fastboot oem cdms fix`, then reboot.
+
+**Q: How do I share a recovery log for debugging?**
+A: Pull the log with ADB:
+
+```bash
+adb pull /tmp/recovery.log
+```
 
 ## Credits
 
