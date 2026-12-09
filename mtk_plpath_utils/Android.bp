@@ -2,6 +2,7 @@
 cc_binary {
     name: "mtk_plpath_utils",
     srcs:  ["mtk_plpath_utils.cpp"],
+    enabled: false,
     recovery_available: true,
     static_libs: [
         "libfs_mgr"
