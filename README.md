@@ -57,8 +57,8 @@ fastboot reboot recovery
 **Q: Do I need to wipe `super` before flashing a ROM?**
 A: Yes. Do a proper `super` wipe/clean flash flow before flashing/sideloading a ROM, otherwise sideloading can fail.
 
-**Q: Should I back up NT / critical partitions?**
-A: Yes, always. Keep a backup of Nothing NT/NTPI firmware and critical partitions (`nvram`, `nvcfg`, `nvdata`, `persist`, `proinfo`, etc.) in case of brick or device issues.
+**Q: Should I keep a recovery backup?**
+A: Yes. Keep the Nothing Flash Tool and a copy of your device's stock `.ntpi` firmware handy in case you need to recover from a brick or boot issue.
 
 **Q: Device shows "Press Power Button To Boot" and won't boot normally?**
 A: Boot to fastboot and run `fastboot oem cdms fix` (or the equivalent CDMS fix command for your bootloader), then reboot.
