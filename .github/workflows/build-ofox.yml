@@ -87,6 +87,7 @@ jobs:
 
       - name: Set executable modes
         run: |
+          chmod 755 .github/script/repack-stock-vendor-boot.sh
           chmod 755 recovery/root/system/bin/galaga_tee_prep.sh
           chmod 755 recovery/root/vendor/bin/mcDriverDaemon
           find recovery/root/vendor/bin/hw -type f -exec chmod 755 {} +
@@ -171,6 +172,7 @@ jobs:
           set -eo pipefail
           lunch "${LUNCH}"
           mka adbd vendorbootimage -j4 2>&1 | tee build.log
+          bash device/nothing/${DEVICE}/.github/script/repack-stock-vendor-boot.sh 2>&1 | tee -a build.log
 
       - name: Disk space after build
         if: always()
@@ -181,7 +183,7 @@ jobs:
           set -eo pipefail
           mkdir -p artifacts
           OUT="ofox/out/target/product/${DEVICE}"
-          IMG="$OUT/vendor_boot.img"
+          IMG="$OUT/vendor_boot-ofox-galaga.img"
           if [ ! -f "$IMG" ]; then
             echo "Missing $IMG"
             exit 1
@@ -191,7 +193,6 @@ jobs:
           if [ -n "$ZIP" ]; then
             ZIP_BASE="$(basename "$ZIP")"
             OUTIMG="${ZIP_BASE%.zip}.img"
-            cp -v "$ZIP" "artifacts/$ZIP_BASE"
           else
             echo "No OrangeFox zip found in $OUT"
             OUTIMG="OrangeFox-Galaga-A001.img"
@@ -210,7 +211,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: OrangeFox-R12.0_1-Unofficial-Galaga
-          path: artifacts/*.zip
+          path: ofox/out/target/product/${{ env.DEVICE }}/galaga-repack/zip/**
           if-no-files-found: warn
 
       - name: Drop existing cache entry
